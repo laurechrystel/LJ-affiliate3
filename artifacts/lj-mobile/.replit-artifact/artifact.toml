@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "LJ Affiliate Mobile"
+version = "1.0.0"
+id = "artifacts/lj-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/mobile/" ]
+localPort = 26087
+
+[services.development]
+run = "pnpm --filter @workspace/lj-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lj-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/lj-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "26087"
+BASE_PATH = "/mobile/"

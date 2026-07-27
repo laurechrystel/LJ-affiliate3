@@ -1,0 +1,101 @@
+Tu es un développeur Senior Full Stack spécialisé en React, Next.js, TypeScript et Supabase.
+
+La plateforme est déjà développée et connectée à Supabase.
+
+⚠️ RÈGLES OBLIGATOIRES
+
+* Ne reconstruis PAS le projet.
+* Ne change PAS l'architecture actuelle.
+* Ne modifie PAS les routes existantes.
+* Ne change PAS les variables d'environnement.
+* Ne modifie PAS la connexion Supabase.
+* Ne recrée PAS les tables si elles existent déjà.
+* Ne change PAS les politiques RLS existantes sauf si cela est indispensable pour corriger un bug.
+* Réutilise au maximum le code déjà présent.
+* Modifie uniquement les fichiers nécessaires.
+* Le projet doit rester parfaitement compatible avec les données déjà présentes dans Supabase.
+* La plateforme doit rester fluide, rapide et stable.
+* Aucune fonctionnalité existante ne doit être cassée.
+
+Avant toute modification :
+
+1. Analyse toute la structure du projet.
+2. Analyse le schéma réel de Supabase.
+3. Vérifie les colonnes réellement présentes dans chaque table.
+4. Vérifie les relations entre les tables.
+5. Vérifie les appels API.
+6. Vérifie les fonctions Edge si elles existent.
+7. Vérifie le stockage Supabase Storage.
+8. Corrige uniquement ce qui est nécessaire.
+
+==================================================
+CORRECTION 1
+============
+
+Lorsqu'une commande est validée, cette erreur apparaît :
+
+could not find the "amount" column of "orders" in the schema cache
+
+Analyse le schéma réel de la table orders.
+
+Si la colonne amount n'existe pas :
+
+* retrouve automatiquement la bonne colonne utilisée pour le montant
+* adapte tout le code
+* ne crée pas une nouvelle colonne inutile
+* si nécessaire, actualise correctement le cache du schéma
+
+La validation doit fonctionner sans erreur.
+
+==================================================
+CORRECTION 2
+============
+
+Lorsqu'une commande est validée :
+
+mettre automatiquement à jour :
+
+* revenu total de l'affilié
+* nombre de ventes validées
+* nombre de commandes
+* statistiques du dashboard affilié
+
+Toutes les mises à jour doivent être réalisées dans une seule opération cohérente afin d'éviter toute incohérence de données.
+
+==================================================
+CORRECTION 3
+============
+
+Dans l'ajout d'un produit :
+
+ajouter un champ permettant de téléverser un ou plusieurs fichiers PDF.
+
+Les fichiers doivent être enregistrés dans Supabase Storage.
+
+Chaque produit doit pouvoir posséder plusieurs PDF.
+
+Lorsqu'une commande est validée :
+
+* récupérer automatiquement les PDF liés au produit
+* envoyer automatiquement ces PDF au client par email
+* gérer plusieurs fichiers si nécessaire
+* si aucun PDF n'est associé au produit, ne rien envoyer
+
+Tout doit fonctionner automatiquement.
+
+==================================================
+STABILITÉ
+=========
+
+Après les corrections :
+
+* vérifier que toutes les requêtes Supabase fonctionnent
+* vérifier les permissions
+* vérifier les transactions
+* vérifier TypeScript
+* vérifier React
+* vérifier le build
+* vérifier qu'aucune régression n'a été introduite
+* optimiser uniquement si cela améliore les performances sans modifier le fonctionnement
+
+Le résultat attendu est une plateforme professionnelle, stable, rapide, fluide, compatible avec Supabase, sans casser les fonctionnalités existantes ni modifier inutilement l'architecture actuelle.

@@ -1,0 +1,63 @@
+Le projet est désormais stable. Ne reconstruis pas l'application et ne modifie pas l'architecture existante.
+
+Règles obligatoires :
+
+* Corrige uniquement les points ci-dessous.
+* Réutilise le code existant.
+* Ne casse aucune fonctionnalité actuelle.
+* Ne modifie pas la connexion Supabase.
+* Ne fais pas de refactoring inutile.
+* La plateforme doit rester rapide, fluide et stable.
+
+### 1. Dashboard en temps réel
+
+Mettre à jour automatiquement les dashboards PDG et Affilié lorsqu'une commande est validée.
+
+Sans recharger la page, les statistiques doivent se mettre à jour en temps réel (revenus, ventes, commandes, clients, commissions).
+
+Utiliser les capacités temps réel de Supabase si elles sont déjà disponibles dans le projet.
+
+### 2. Modification des statistiques
+
+Le PDG doit pouvoir modifier manuellement les statistiques d'un affilié depuis son dashboard :
+
+* revenu total
+* nombre de ventes validées
+* nombre de commandes
+* nombre de clients
+
+Mais lorsqu'une nouvelle vente est validée, les nouvelles statistiques doivent automatiquement s'ajouter aux valeurs actuelles.
+
+Les modifications manuelles ne doivent pas être perdues.
+
+### 3. Produits PDF
+
+Dans "Ajouter un produit", ajouter une section permettant d'importer un  fichier PDF.
+
+Ce PDF est le produit et sera envoyé automatiquement au client par email lorsque sa commande sera validée.
+
+Conserver la compatibilité avec les produits déjà existants.
+
+### 4. Notifications
+
+À chaque nouvelle vente :
+
+* notifier immédiatement l'affilié dans l'application.
+
+Lorsqu'un produit est envoyé :
+
+* envoyer également une notification par email indiquant que le produit est disponible avec les liens de téléchargement.
+
+Prévoir une architecture compatible avec des notifications push futures sans modifier les fonctionnalités existantes.
+
+### 5. Performance
+
+Optimiser uniquement les performances :
+
+* rendre les dashboards plus réactifs ;
+* limiter les requêtes inutiles ;
+* conserver toutes les fonctionnalités actuelles.
+
+Ne modifie rien d'autre.
+
+À la fin, vérifier que le projet compile correctement et qu'aucune régression n'a été introduite.

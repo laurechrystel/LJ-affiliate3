@@ -1,0 +1,40 @@
+# LJ Affiliate — robots.txt
+# Allows all search engines and AI crawlers
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /dashboard
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://lj-affiliate.vercel.app/sitemap.xml
+
+# Allow major AI crawlers explicitly
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

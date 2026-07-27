@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LJ Affiliate"
+version = "1.0.0"
+id = "artifacts/lj-affiliate"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21684
+
+[services.development]
+run = "pnpm --filter @workspace/lj-affiliate run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lj-affiliate", "run", "build" ]
+publicDir = "artifacts/lj-affiliate/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21684"
+BASE_PATH = "/"

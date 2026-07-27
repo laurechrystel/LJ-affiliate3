@@ -1,0 +1,4 @@
+- [Orders table schema](orders-schema.md) — orders has no `amount` column; price comes from products table only.
+- [PDF multi-storage pattern](pdf-multi-storage.md) — pdf_url can be plain URL or JSON array; always use parsePdfUrls() helper.
+- [Affiliate stats](affiliate-stats.md) — profiles has no stat columns; calculate dynamically from orders + commissions tables.
+- [Stat override pattern](stat-override.md) — PDG manual stat edits stored as JSON in Supabase Storage; auto-incremented on validation.
